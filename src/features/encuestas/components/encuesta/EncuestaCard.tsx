@@ -1,5 +1,6 @@
 import {
-  FileText, Calendar, Pencil, Send, Lock, Trash2, Share2, BarChart2, Copy,
+  FileText, Calendar, Pencil, Send, Lock, Trash2,
+  Share2, BarChart2, Copy, Users,
 } from 'lucide-react';
 import { Button } from '@/shared/components/ui/Button';
 import { Badge } from '@/shared/components/ui/Badge';
@@ -74,10 +75,21 @@ export function EncuestaCard({
         </div>
       )}
 
-      {encuesta.total_respuestas !== undefined && (
-        <p className="text-xs text-slate-500 mb-4">
-          {encuesta.total_respuestas} respuesta{encuesta.total_respuestas !== 1 ? 's' : ''}
-        </p>
+      {encuesta.estado !== 'BORRADOR' && (
+        <div className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 mb-4">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100">
+            <Users className="h-5 w-5 text-brand-primary" />
+          </div>
+
+          <div>
+            <p className="text-xl font-bold text-slate-900">
+              {encuesta.total_respuestas ?? '—'}
+            </p>
+            <p className="text-xs text-slate-500">
+              Respuestas recibidas
+            </p>
+          </div>
+        </div>
       )}
 
       <div className="mt-auto pt-3 border-t border-slate-100 flex items-center gap-2 flex-wrap">
